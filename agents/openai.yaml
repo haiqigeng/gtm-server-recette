@@ -1,0 +1,4 @@
+interface:
+  display_name: "GTM Server Recette"
+  short_description: "Server Preview acceptance testing"
+  default_prompt: "Use $gtm-server-recette to test this server container in GTM Server Preview."

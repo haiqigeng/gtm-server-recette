@@ -1,0 +1,88 @@
+{
+  "run": {
+    "run_id": "RUN-SERVER-001",
+    "title": "Server Preview acceptance fixture",
+    "environment": "preprod",
+    "server_container_id": "GTM-SERVER1",
+    "workspace": "Recette",
+    "server_container_url": "https://metrics.example.test",
+    "acceptance_source": "tracking-plan.xlsx / Events",
+    "acceptance_scope": "page_view and purchase server processing",
+    "tag_scope": "analytics_only",
+    "started_at": "2026-08-18T10:00:00+00:00"
+  },
+  "events": [
+    {
+      "event_id": "EV-001",
+      "plan_order": 1,
+      "event_name": "page_view",
+      "source_coordinates": {
+        "file": "tracking-plan.xlsx",
+        "sheet": "Events",
+        "row": 2
+      },
+      "requirements": [
+        {
+          "requirement_id": "REQ-001-EVENT",
+          "source": "tracking_plan",
+          "source_path": "Events!A2",
+          "target_layer": "event_data",
+          "expected_path": "event_name",
+          "expected_state": "value",
+          "expected_value": "page_view",
+          "expected_type": "string"
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "CASE-PAGE-HOME",
+          "stimulus": {
+            "type": "website_interaction",
+            "description": "Load the test homepage",
+            "url": "https://www.example.test/",
+            "action": "load",
+            "source_proof": "observed_in_server_preview"
+          }
+        }
+      ]
+    },
+    {
+      "event_id": "EV-002",
+      "plan_order": 2,
+      "event_name": "purchase",
+      "source_coordinates": {
+        "file": "tracking-plan.xlsx",
+        "sheet": "Events",
+        "row": 3
+      },
+      "requirements": [
+        {
+          "requirement_id": "REQ-002-VALUE",
+          "source": "tracking_plan",
+          "source_path": "Events!H3",
+          "target_layer": "tag_parameter",
+          "expected_path": "value",
+          "expected_state": "value",
+          "expected_value": 49.9,
+          "expected_type": "number"
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "CASE-PURCHASE-ONE",
+          "stimulus": {
+            "type": "website_interaction",
+            "description": "Complete the safe test purchase",
+            "url": "https://www.example.test/checkout",
+            "action": "submit",
+            "source_proof": "observed_in_server_preview"
+          },
+          "material_variant": {
+            "quantity": 1,
+            "currency": "EUR"
+          }
+        }
+      ]
+    }
+  ]
+}

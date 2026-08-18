@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a reproducible server-recette or workbook problem
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include client traffic, domains, IDs, tokens, headers, credentials, screenshots, or tracking plans.
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Observed behaviour
+      description: Identify the affected server layer, tag sublayer, operator command, or workbook sheet.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: input
+    id: skill-version
+    attributes:
+      label: Skill release
+      description: Report the exact release or tag used, for example v1.0.0.
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Synthetic reproduction
+      description: Use redacted or synthetic request, event, and tag values only.
+    validations:
+      required: true

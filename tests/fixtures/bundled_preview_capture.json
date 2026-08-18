@@ -1,0 +1,44 @@
+{
+  "request": {
+    "request_id": "REQ-BUNDLE-001",
+    "connection_epoch": 1,
+    "request_index": 21,
+    "method": "POST",
+    "path": "/g/collect",
+    "claim_state": "claimed",
+    "claimed_client_id": "CLIENT-GA4",
+    "child_occurrence_ids": [
+      "OCC-BUNDLE-PAGE",
+      "OCC-BUNDLE-SCROLL"
+    ],
+    "evidence_ids": [
+      "EVD-BUNDLE-REQUEST"
+    ]
+  },
+  "occurrences": [
+    {
+      "occurrence_id": "OCC-BUNDLE-PAGE",
+      "request_id": "REQ-BUNDLE-001",
+      "child_event_index": 1,
+      "event_name": "page_view",
+      "classification": "expected",
+      "status": "PASS",
+      "reason": "Expected generated event",
+      "evidence_ids": [
+        "EVD-BUNDLE-PAGE"
+      ]
+    },
+    {
+      "occurrence_id": "OCC-BUNDLE-SCROLL",
+      "request_id": "REQ-BUNDLE-001",
+      "child_event_index": 2,
+      "event_name": "scroll",
+      "classification": "companion",
+      "status": "PASS",
+      "reason": "Accepted companion event in the same GA4 request",
+      "evidence_ids": [
+        "EVD-BUNDLE-SCROLL"
+      ]
+    }
+  ]
+}
